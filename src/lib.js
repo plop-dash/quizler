@@ -1,25 +1,29 @@
 import fs from 'fs'
 
-export const chooseRandom = () => {
-  // TODO implement chooseRandom
+const randomIndex = (max) => Math.floor(Math.random() * max)
+
+const chooseRandom = (randFn = randomIndex) => () => {
+    // TODO implement the chooseRandom function.
 }
 
-export const createPrompt = () => {
-  // TODO implement createPrompt
+const createPrompt = () => {
+    // TODO implement the chooseRandom function.
 }
 
-export const createQuestions = () => {
-  // TODO implement createQuestions
+const createQuestions = () => {
+    // TODO implement the chooseRandom function.
 }
 
-export const readFile = path =>
+const readFile = path =>
   new Promise((resolve, reject) => {
     fs.readFile(path, (err, data) => (err ? reject(err) : resolve(data)))
   })
 
-export const writeFile = (path, data) =>
+const writeFile = (path, data) =>
   new Promise((resolve, reject) => {
     fs.writeFile(path, data, err =>
       err ? reject(err) : resolve('File saved successfully')
     )
   })
+
+export { chooseRandom, createPrompt, createQuestions, readFile, writeFile }

@@ -1,35 +1,63 @@
 import jsv from 'jsverify'
 import _ from 'underscore'
 
-import { chooseRandom, createPrompt, createQuestions } from '../src/lib'
+import { chooseRandom, createPrompt, createQuestions } from '../src/lib.js'
 
 describe('chooseRandom', () => {
-  it('Should return an array', () => {
-    jsv.assertForall('array nat', arr => {
-      return Array.isArray(chooseRandom(arr))
-    })
+  const testArray = ['apple', 'banana', 'cherry', 'date', 'elderberry']
+
+  it('returns an empty array when given an empty array', () => {
+    jsv.assert(
+      jsv.forall(jsv.integer, (numItems) => {
+        return chooseRandom()([], numItems).length === 0
+      })
+    )
   })
-  it('Should not mutate the array', () => {
-    jsv.assertForall('array nat', arr => {
-      const arrBefore = arr
-      chooseRandom(arr)
-      return arrBefore.length === arr.length && arrBefore.every((val, index) => val === arr[index])
-    })
+
+  it('returns a random selection with the specified number of items', () => {
+    jsv.assert(
+      jsv.forall(jsv.integer(1, testArray.length), (numItems) => {
+        const result = chooseRandom()(testArray, numItems)
+        return result.length === numItems && result.every((item) => testArray.includes(item))
+      })
+    )
   })
-  it('Should return an array of the given numItems length (if provided)', () => {
-    jsv.assertForall('array nat', arr => {
-      if (arr.length === 0 || arr.length === 1) {
-        // Here the numItems value given to chooseRandom is irrelevent as
-        // an array of length 0 or 1 should just return the given array
-        // with no possibility of randomization.
-        const test1 = chooseRandom(arr, 948672894968)
-        const test2 = chooseRandom(arr, 0)
-        const test3 = chooseRandom(arr)
-        return (arr.length === test1.length) && (arr.length === test2.length) && (arr.length === test3.length) && (arr.every((val, index) => val === test1[index] && val === test2[index] && val === test3[index]))
-      }
-      const random = chooseRandom(arr, 2)
-      return random.length === 2
-    })
+
+  it('returns a randomly sized selection when numItems is not provided', () => {
+    jsv.assert(
+      jsv.forall(jsv.constant(testArray), (arr) => {
+        const result = chooseRandom()(arr)
+        return result.length > 0 && result.length <= arr.length && result.every((item) => arr.includes(item))
+      })
+    )
+  })
+
+  it('does not modify the original array', () => {
+    jsv.assert(
+      jsv.forall(jsv.constant(testArray), (arr) => {
+        const originalCopy = [...arr]
+        chooseRandom()(arr, 3)
+        return JSON.stringify(arr) === JSON.stringify(originalCopy)
+      })
+    )
+  })
+
+  it('returns a randomly sized array if numItems is greater than or less than array length', () => {
+    jsv.assert(
+      jsv.forall(jsv.constant(testArray), jsv.integer(-10, 100), (arr, numItems) => {
+        const result = chooseRandom()(arr, numItems)
+        return result.length > 0 && result.length <= arr.length && result.every((item) => arr.includes(item))
+      })
+    )
+  })
+
+  it('returns a shuffled subset', () => {
+    jsv.assert(
+      jsv.forall(jsv.constant(testArray), jsv.integer(1, testArray.length), (arr, numItems) => {
+        const result = chooseRandom()(arr, numItems)
+        return result.length === numItems && result.every((item) => arr.includes(item))
+      })
+    )
   })
 })
 

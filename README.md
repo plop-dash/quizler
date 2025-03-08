@@ -1,50 +1,47 @@
 # JS Assignment Quizler
+
 ---
-In this assignment students are tasked with creating a custom library for a command line application
-which builds quizzes and allows the user to take quizzes they have built or pull
-random questions from multiple quizzes and take a random quiz.
+In this assignment, students are tasked with creating a custom library for a command-line application which builds quizzes and allows the user to take quizzes they have built or pull random questions from multiple quizzes and take a random quiz.
 
-The command line application is built using [inquirer.js](https://github.com/SBoudrias/Inquirer.js/)
-and [vorpal.js](https://github.com/dthree/vorpal/wiki). The documentation for each may of interest to students when
-completing this assignment, however a full implementation of the command line
-interface has been provided.
+The command-line application is built using [inquirer.js](https://github.com/SBoudrias/Inquirer.js/) and [vorpal.js](https://github.com/dthree/vorpal/wiki). The documentation for each may be of interest to students when completing this assignment, however, a full implementation of the command-line interface has been provided.
 
-To finish fully implementing this command line application students will need to create a few helper functions in their lib.js file. There are three methods specifically required by the tests which are detailed below.
+To finish fully implementing this command-line application, students will need to create a few helper functions in their `lib.js` file. There are three methods specifically required by the tests, which are detailed below.
 
-**First**, students need to implement the ```chooseRandom``` function. This function takes an ```array``` and the number of random items to choose from the array (```numItems```). It should return a new array containing the correct number of randomly selected, unique items from the original array. Students must export their ```createRandom``` function from the lib.js file in order to run the included test cases.
+**First**, students need to implement the `chooseRandom` function. This function now takes **one required parameter**, `randFn`, which represents the random function to use. `chooseRandom` should return another function that accepts an `array` and a `numItems` parameter. It should return a new array containing the correct number of randomly selected, unique items from the original array. **A provided function, **`randomIndex`**, is available to generate a random index and is currently set as the default value for randFn (DO NOT CHANGE THIS).**
 
-**Second**, they will add a ```createPrompt``` function which expects an object with properties: ```numQuestions``` and ```numChoices``` and must return an array of objects in a specific format (listed in the CreatePrompt Format section below). The ```numQuestions``` parameter should have a default value of 1 and the ```numchoices``` parameter should have a default value of 2.
+**Second**, they will add a `createPrompt` function, which expects an object with properties: `numQuestions` and `numChoices`. This function must return an array of objects in a specific format (listed in the **CreatePrompt Format** section below). The `numQuestions` parameter should have a default value of `1`, and the `numChoices` parameter should have a default value of `2`.
 
-**Third**, students will add ```createQuestions```, which takes an object which has question numbers and choices as keys and returns an array of question objects which each contain a question and its corresponding choices. The object parameter should default to an empty object. The format of the array of questions objects is detailed in the CreateQuestion Format section below.
+**Third**, students will add `createQuestions`, which takes an object containing question numbers and choices as keys and returns an array of question objects, where each contains a question and its corresponding choices. The object parameter should default to an empty object. The format of the array of question objects is detailed in the **CreateQuestion Format** section below.
 
-**Finally**, students will test their code in lib.js using ```npm test``` and ensure all tests for chooseRandom, createPrompt, and createQuestions pass successfully.
+**Finally**, students will test their code in `lib.js` using `npm test` and ensure all tests for `chooseRandom`, `createPrompt`, and `createQuestions` pass successfully.
 
 ## Goal
+
 ---
-The main goal is to assess the students knowledge of the JavaScript language and,
-more specifically, their ability to write and use Node as a JavaScript environment.
-Also, to assess students ability to adapt to new technologies and read documentation
-of libraries curated for the requirements of this assignment. Lastly, to assess students 
-abilities to combine external libraries with their own custom libraries in order to 
-build an application.
+The main goal is to assess the students' knowledge of the JavaScript language and, more specifically, their ability to write and use Node as a JavaScript environment. Additionally, this assignment evaluates students' ability to adapt to new technologies and read documentation of libraries curated for the requirements of this assignment. Lastly, it assesses students' ability to combine external libraries with their own custom libraries to build an application.
 
 ## ChooseRandom Tasks
+
 ---
-- [ ] Implement ```chooseRandom``` function
-- [ ] Should take 2 parameters, ```array``` and ```numItems```
-- [ ] ```array``` should default to an empty array
-- [ ] If ```array``` has length 0 or 1, then simply return it
-- [ ] ```numItems``` must be checked to ensure it is a number in the range 1 to ```array.length``` (inclusive)
-- [ ] If ```numItems``` is outside of the correct range, then it should be set to a random number within the correct range
-- [ ] Should always return an array
-- [ ] Should not mutate the array passed in
-- [ ] Should return a random array if possible (size > 1)
-- [ ] Should return an array of the passed in length
-- [ ] Run command ```npm test``` and ensure all tests for chooseRandom pass successfully
+
+- Implement `chooseRandom` function
+- Should take **one required parameter**, `randFn`, and return a function.
+- The returned function should take **two parameters**: `array` and `numItems`
+- `array` should default to an empty array
+- If `array` has length `0` or `1`, then simply return it
+- `numItems` must be checked to ensure it is a number in the range `1` to `array.length` (inclusive)
+- If `numItems` is outside of the correct range, then it should be set to a random number within the correct range
+- Should always return an array
+- Should not mutate the array passed in
+- Should return a random array if possible (size > 1)
+- Should return an array of the passed-in length
+- Run command `npm test` and ensure all tests for `chooseRandom` pass successfully
 
 ## CreatePrompt & CreateQuestions Tasks
+
 ---
-- [ ] Implement ```createPrompt``` using the given format below and the given test cases
+
+- [ ] Implement ```createPrompt``` using the given format below and provided tests
 - [ ] Implement the ```createQuestions``` function based on the format below and provided tests
 - [ ] Ensure all tests for createPrompt & createQuestions are passing when you run the ```npm test``` command
 
@@ -72,7 +69,7 @@ createPrompt should return an array of objects in the following format:
 ]
 ```
 
-Example of createPromt({ numQuestions: 2, numChoices: 2 }):
+Example output for `createPromt({ numQuestions: 2, numChoices: 2 })`:
 
 ``` javascript
 [
@@ -137,7 +134,7 @@ createQuestions should return an array of question objects in the following form
 ]
 ```
 
-Example of:
+Example input:
 
 ``` javascript
 createQuestions({
@@ -150,7 +147,7 @@ createQuestions({
 })
 ```
 
-Result:
+Expected Output:
 
 ``` javascript
 [
@@ -174,10 +171,10 @@ Result:
 ]
 ```
 
-
 ## Extra Tasks
+
 ---
-Below is a list of extra tasks for students who complete the assignment early and want to attempt more difficult challenges:
+Below is a list of extra tasks for students who complete the assignment early and want to attempt more difficult challenges. Many of these extra tasks require modification of the index.js file and most likely would require the student to read more about [inquirer.js](https://github.com/SBoudrias/Inquirer.js/) and [vorpal.js](https://github.com/dthree/vorpal/wiki).
 
 - [ ] Refactor your createQuestions function to create questions with some kind of unique identifiers
 - [ ] Refactor createQuestions to also create an answer bank object when creating the questions
