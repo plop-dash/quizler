@@ -1,13 +1,14 @@
 import vorpal from 'vorpal'
-import { prompt } from 'inquirer'
-
+import pkg from 'inquirer'
 import {
   readFile,
   writeFile,
   chooseRandom,
   createPrompt,
   createQuestions
-} from './lib'
+} from './lib.js'
+
+const { prompt } = pkg
 
 const cli = vorpal()
 
@@ -34,14 +35,15 @@ const askForQuestions = [
 
 const createQuiz = title =>
   prompt(askForQuestions)
-    .then(answer => createPrompt(answer))
+    .then(answer => Object.keys(answer).reduce((acc, key) => ({ ...acc, [key]: parseInt(answer[key])}), {}))
+    .then(promptObj => createPrompt(promptObj))
     .then(promptArray => prompt(promptArray))
     .then(answer => createQuestions(answer))
     .then(quiz => writeFile(title, JSON.stringify(quiz)))
     .then(() => console.log('Quiz created successfully.'))
     .catch(err => console.log('Error creating the quiz.', err))
 
-const takeQuiz = (title, output) => 
+const takeQuiz = (title, output) =>
   readFile(title)
     .then(quizData => JSON.parse(quizData))
     .then(quiz => prompt(quiz))
@@ -51,8 +53,11 @@ const takeQuiz = (title, output) =>
 const takeRandomQuiz = (quizzes, output, n) =>
   Promise.all(quizzes.map(quizName => readFile(quizName)))
     .then(quizDataArray => quizDataArray.flatMap(quizData => JSON.parse(quizData)))
-    .then(questions => chooseRandom(questions, n))
-    .then(randomQuestions => prompt(randomQuestions))
+    .then(questions => chooseRandom()(questions, n))
+    .then(randomQuestions => {
+      console.log(randomQuestions)
+      return prompt(randomQuestions)
+    })
     .then(answer => writeFile(output, JSON.stringify(answer)))
     .then(() => console.log('Random quiz answers saved successfully.'))
     .catch(err => console.log('Error creating the random quiz.', err))
@@ -60,30 +65,31 @@ const takeRandomQuiz = (quizzes, output, n) =>
 cli
   .command(
     'create <fileName>',
-    'Creates a new quiz and saves it to the given fileName'
+    'Creates a new quiz and saves it to the given <fileName>.json. Automatically adds the file extension.'
   )
   .action(function (input, callback) {
-    return createQuiz(input.fileName)
+    return createQuiz(`${input.fileName}.json`)
   })
 
 cli
   .command(
     'take <fileName> <outputFile>',
-    'Loads a quiz and saves the users answers to the given outputFile'
+    'Loads a quiz and saves the users answers to the given outputFile. Automatically adds file extensions to both inputs.'
   )
   .action(function (input, callback) {
-    return takeQuiz(input.fileName, input.outputFile)
+    return takeQuiz(`${input.fileName}.json`, `${input.outputFile}.json`)
   })
 
 cli
   .command(
     'random <outputFile> <fileNames...>',
     'Loads a quiz or' +
-      ' multiple quizes and selects a random number of questions from each quiz.' +
-      ' Then, saves the users answers to the given outputFile'
+    ' multiple quizes and selects a random number of questions from each quiz.' +
+    ' Then, saves the users answers to the given outputFile' +
+    ' Automatically adds file extensions.'
   )
   .action(function (input, callback) {
-    return takeRandomQuiz(input.fileNames, input.outputFile, Math.floor(Math.random() * 5))
+    return takeRandomQuiz(input.fileNames.map(fileName => `${fileName}.json`), `${input.outputFile}.json`, Math.floor(Math.random() * 5))
   })
 
 cli.delimiter(cli.chalk['yellow']('quizler>')).show()
